@@ -3,7 +3,7 @@
    la seguridad depende de las políticas RLS configuradas en Supabase. */
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const SUPABASE_URL = 'https://afeucrwymxppzaalmqen.supabase.co/rest/v1/';
+const SUPABASE_URL = 'https://afeucrwymxppzaalmqen.supabase.co/';
 const SUPABASE_ANON_KEY = 'sb_publishable_ZewzpmO2QNx0XRkVxdfauQ_23HLYH4W';
 const ASSET_BASE = './assets/'; // Primera versión: multimedia del HTML publicada junto al sitio.
 const SITE_NAME = 'Ecosistema de Negocios Dinámicos en AgriFoodTech de Costa Rica';
