@@ -1,7 +1,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const SUPABASE_URL = 'https://TU-PROYECTO.supabase.co';
-const SUPABASE_ANON_KEY = 'TU_CLAVE_ANON_O_PUBLISHABLE';
+const SUPABASE_URL = 'https://afeucrwymxppzaalmqen.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_ZewzpmO2QNx0XRkVxdfauQ_23HLYH4W';
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const $ = s => document.querySelector(s);
 const status = (m, bad=false) => { $('#status').textContent=m; $('#status').className=bad?'error':''; };
