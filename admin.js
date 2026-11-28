@@ -1,7 +1,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const SUPABASE_URL = 'https://afeucrwymxppzaalmqen.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_ZewzpmO2QNx0XRkVxdfauQ_23HLYH4W';
+const SUPABASE_URL = 'https://TU-PROYECTO.supabase.co';
+const SUPABASE_ANON_KEY = 'TU_CLAVE_ANON_O_PUBLISHABLE';
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const $ = s => document.querySelector(s);
 const status = (m, bad=false) => { $('#status').textContent=m; $('#status').className=bad?'error':''; };
@@ -56,14 +56,20 @@ async function load(){
  $('#rows').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(rows.find(r=>String(r[key])===b.dataset.edit)));
  $('#rows').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>remove(b.dataset.del));
 }
+function closeEditor(){
+  editing=null;
+  $('#editor').hidden=true;
+  $('#editor').innerHTML='<h2 id="editor-title"></h2>';
+}
 function edit(r=null){
- editing=r;const fields=tables[currentTable].fields;
- $('#editor-title').textContent=r?'Editar registro':'Nuevo registro';
- $('#editor').innerHTML=fields.map(f=>fieldInput(f,r?.[f[0]])).join('')+
+ editing=r;
+ const fields=tables[currentTable].fields;
+ const title=r?'Editar registro':'Nuevo registro';
+ $('#editor').innerHTML='<h2 id="editor-title">'+esc(title)+'</h2>'+fields.map(f=>fieldInput(f,r?.[f[0]])).join('')+
   (r?`<p class="hint">ID: ${esc(r[keyField[currentTable]]||'')} · Los campos de identificación no deben modificarse.</p>`:'')+
-  '<div class="actions"><button id="save">Guardar</button><button type="button" class="secondary" id="cancel">Cancelar</button></div>';
+  '<div class="actions"><button type="button" id="save">Guardar</button><button type="button" class="secondary" id="cancel">Cancelar</button></div>';
  $('#editor').hidden=false;
- $('#cancel').onclick=()=>$('#editor').hidden=true;
+ $('#cancel').onclick=closeEditor;
  $('#save').onclick=save;
  $('#editor').scrollIntoView({behavior:'smooth'});
 }
@@ -77,7 +83,7 @@ async function save(){
     if(currentTable==='agreements') payload.order_number=editing.order_number;
     const {error}=await sb.from(currentTable).update(payload).eq(key,editing[key]);if(error)throw error;
   }else {const {error}=await sb.from(currentTable).insert(payload);if(error)throw error;}
-  status('Registro guardado.');$('#editor').hidden=true;await load();
+  status('Registro guardado.');closeEditor();await load();
  }catch(e){status(e.message||String(e),true);}
 }
 async function remove(id){
@@ -103,7 +109,7 @@ $('#login-form').addEventListener('submit',async e=>{
  if(error){status(error.message,true);return;}await boot();
 });
 $('#logout').onclick=async()=>{await sb.auth.signOut();location.reload();};
-$('#table-select').onchange=async()=>{currentTable=$('#table-select').value;editing=null;$('#editor').hidden=true;try{await load();}catch(e){status(e.message,true);}};
+$('#table-select').onchange=async()=>{currentTable=$('#table-select').value;closeEditor();try{await load();}catch(e){status(e.message,true);}};
 $('#new').onclick=()=>edit();
 $('#refresh').onclick=()=>load();
 sb.auth.onAuthStateChange(async(event,session)=>{if(event==='SIGNED_OUT'){$('#workspace').hidden=true;$('#login').hidden=false;}});
